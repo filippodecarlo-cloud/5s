@@ -22,7 +22,7 @@ Due modi di usarlo, **con lo stesso `index.html`**:
 - `team.js` — app dello studente (ingresso con nome e squadra, attesa, conto alla rovescia sincronizzato, invio risultati, risultati finali).
 - `regia.js` — regia del docente e vista **lavagna** da proiettare.
 - `server.js` — server Node senza dipendenze: file statici (solo `index.html`, `team.js`, `regia.js`), Server-Sent Events, stato in memoria (salvato ogni 15 s in un file temporaneo).
-- `test-server.js` — prova automatica del server (`node test-server.js`, 41 controlli).
+- `test-server.js` — prova automatica del server (`node test-server.js`, 44 controlli).
 - `render.yaml`, `package.json` — per Render.
 
 ## Versione in aula
@@ -31,6 +31,7 @@ Due modi di usarlo, **con lo stesso `index.html`**:
 - Flusso deciso dal docente: sceglie il gioco (e la modalità libera/a tempo; l'Officina è sempre libera) → «Mostra il primo passo» (gli studenti leggono l'introduzione) → «Via!» (conto alla rovescia di 3,5 s uguale per tutti) → gli studenti giocano e il risultato arriva in regia → «Chiudi il passo» (chi non ha finito viene fermato: «non completato») → passo successivo … → «Risultati finali» (ogni studente vede il proprio grafico e il debriefing; la lavagna mostra quelli della classe).
 - Il docente può saltare a qualsiasi passo e **ripetere** un passo (i risultati di quel passo si cancellano). Per il round 6 dei numeri sceglie lui i mesi senza audit.
 - Regia: andamento della classe (media per passo), squadre (media dei membri, miglioramento rispetto al primo passo), studenti (⏳ sta giocando, ✗ non completato), collegati, link da copiare, CSV dei risultati, «Nuova lezione», ✕ per togliere uno studente.
+- **Classifica dal vivo** (Numeri e Azione Rapida), in regia e sulla lavagna durante il passo: per ogni studente il numero raggiunto (o gli strumenti trovati), ordinati da chi è più avanti; chi finisce diventa verde con il tempo (✓ 24,5 s). Ogni studente invia la sua posizione al server circa 3 volte al secondo (`/api/progress`). Nell'Officina non c'è (le fasi non hanno un contatore unico).
 - Metrica: Officina → tempo di prelievo; modalità libera → tempo (solo chi completa); modalità a tempo → numeri/strumenti trovati.
 - **Il gioco non resta aperto agli studenti**: il server parte SPENTO a ogni avvio; lo accende il docente («Accendi il gioco»), si spegne da solo dopo 4 ore (`FS_OPEN_HOURS`), «+1 h» per prolungare, «Spegni» chiude tutte le connessioni così Render può addormentarsi.
 

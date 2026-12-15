@@ -54,7 +54,7 @@ function json(res, code, obj) {
 const SSE_HEAD = { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache, no-transform', Connection: 'keep-alive',
   'X-Accel-Buffering': 'no', 'Access-Control-Allow-Origin': '*' };
 
-function publicPlayer(p) { return { pid: p.pid, name: p.name, team: p.team, online: p.conns.size > 0, results: p.results }; }
+function publicPlayer(p) { return { pid: p.pid, name: p.name, team: p.team, online: p.conns.size > 0, results: p.results, live: p.live || null }; }
 function snapshot() {
   return { type: 'snap', session, now: Date.now(), openUntil: isOff() ? null : openUntil, players: [...players.values()].map(publicPlayer) };
 }
@@ -143,7 +143,7 @@ const server = http.createServer((req, res) => {
     sendTo(res, { type: 'off' });
     return res.end();
   }
-  if (isOff() && p === '/api/result') return json(res, 503, { error: 'off' });
+  if (isOff() && (p === '/api/result' || p === '/api/progress')) return json(res, 503, { error: 'off' });
 
   // flusso di uno studente
   if (p === '/api/events') {
@@ -177,6 +177,19 @@ const server = http.createServer((req, res) => {
     sendTo(res, snapshot());
     req.on('close', () => watchers.delete(res));
     return;
+  }
+
+  // avanzamento durante il gioco (numero raggiunto, strumenti trovati): solo per la classifica dal vivo della regia
+  if (p === '/api/progress' && req.method === 'POST') {
+    const pl = players.get((q.get('p') || '').toLowerCase());
+    if (!pl) return json(res, 404, { error: 'p' });
+    return readBody(req, 500, b => {
+      const s = session, n = v => { v = +v; return Number.isFinite(v) && v >= 0 && v <= 999 ? Math.round(v) : 0; };
+      if (!b || s.status !== 'live' || s.game !== b.game || s.step !== b.step || s.run !== b.run) return json(res, 409, { error: 'stale' });
+      pl.live = { game: s.game, step: s.step, run: s.run, a: n(b.a), b: n(b.b), at: Date.now() };
+      notifyWatchers();
+      json(res, 200, { ok: true });
+    });
   }
 
   // risultato di un passo, inviato dallo studente

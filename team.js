@@ -199,6 +199,17 @@ function wbPrepare(k) {
   else WB.layout = WTOOLS.map((o, i) => { const g = wbGrid(i); return { k: o.k, e: o.e, x: g.x, y: g.y, rot: 0 }; });
   WB.colored = k >= 5;   // il codice colore arriva con Seiketsu (passo 4)
 }
+// Avanzamento dal vivo per la regia (numero raggiunto / strumenti trovati), al massimo ~3 volte al secondo.
+const PROG = { last: '', busy: false };
+setInterval(() => {
+  const p = TM.playing;
+  if (!p || !p.started || p.game === 'bench' || PROG.busy) return;
+  const a = p.game === 'num' ? NG.next - 1 : TG.found, b = p.game === 'num' ? NG.next - NG.seekLo : TG.total;
+  const k = p.run + ':' + p.step + ':' + a + ':' + b;
+  if (k === PROG.last) return;
+  PROG.last = k; PROG.busy = true;
+  post('api/progress?p=' + TM.pid, { game: p.game, step: p.step, run: p.run, a, b }).then(() => { PROG.busy = false; });
+}, 300);
 function clearCountdown() { if (TM.cd) { clearInterval(TM.cd); TM.cd = null; } }
 function startCountdown() {
   const s = TM.session;

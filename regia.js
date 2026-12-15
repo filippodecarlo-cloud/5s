@@ -74,6 +74,24 @@ body.board table.deb{font-size:19px}
 body.board table.rg-t{font-size:18px}
 body.board .rg-prog{height:26px;border-radius:13px}
 body.board .card h2{font-size:28px}
+.rc{margin-top:14px;font-family:sans-serif}
+.rc-h{font-size:13px;font-weight:bold;color:var(--blue);margin-bottom:6px}
+.rc-r{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:14px}
+.rc-n{width:22px;text-align:right;color:#93a0af}
+.rc-name{width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-name small{color:#93a0af}
+.rc-t{flex:1;height:14px;background:#e6eaf1;border-radius:7px;overflow:hidden}
+.rc-t span{display:block;height:100%;background:var(--blue);transition:width .4s}
+.rc-r.fin .rc-t span{background:var(--ok)}
+.rc-r.stop .rc-t span{background:#93a0af}
+.rc-v{min-width:74px;text-align:right;font-size:17px;color:var(--blue)}
+.rc-r.fin .rc-v{color:#17703f}
+.rc.big .rc-h{font-size:20px}
+.rc.big .rc-r{font-size:22px;padding:5px 0}
+.rc.big .rc-n{width:34px}
+.rc.big .rc-name{width:300px}
+.rc.big .rc-t{height:26px;border-radius:13px}
+.rc.big .rc-v{min-width:130px;font-size:30px}
 body.board .rg-small{font-size:16px}
 .bd-ctl{position:fixed;right:16px;bottom:16px;display:flex;gap:8px;z-index:50;flex-wrap:wrap;justify-content:flex-end}
 `;
@@ -367,7 +385,38 @@ function renderProg() {
   if (s.status !== 'live' && s.status !== 'closed') return setHTML('rgProg', '');
   const pr = progress(), tot = Math.max(pr.online, pr.done.length) || 1;
   setHTML('rgProg', `<div class="rg-small">${L('Hanno finito', 'Finished')}: <b>${pr.done.length}</b> / ${tot}${pr.waiting.length && s.status === 'live'
-    ? ' · ' + L('in gioco', 'playing') + ': ' + pr.waiting.map(p => esc(p.name)).join(', ') : ''}</div><div class="rg-prog"><div style="width:${pr.done.length / tot * 100}%"></div></div>`);
+    ? ' · ' + L('in gioco', 'playing') + ': ' + pr.waiting.map(p => esc(p.name)).join(', ') : ''}</div><div class="rg-prog"><div style="width:${pr.done.length / tot * 100}%"></div></div>${raceHTML(false)}`);
+}
+// Classifica dal vivo del passo in corso (numeri e strumenti): chi è arrivato dove, chi ha finito.
+function raceHTML(big) {
+  const s = RG.snap.session, g = s.game;
+  if (g === 'bench' || (s.status !== 'live' && s.status !== 'closed')) return '';
+  const started = now() >= s.startAt;
+  const rows = [];
+  for (const p of RG.snap.players) {
+    const r = p.results && p.results[g] && p.results[g][s.step];
+    const done = r && r.run === s.run ? r : null;
+    const lv = p.live && p.live.game === g && p.live.step === s.step && p.live.run === s.run ? p.live : null;
+    if (!done && !p.online) continue;
+    let val, frac, label, cls = '';
+    if (g === 'num') {
+      val = done ? done.score : lv ? lv.b : 0;
+      frac = val / 49;
+      label = done ? (done.complete ? '✓ ' + done.time.toFixed(1) + ' s' : (s.mode === 'timed' ? '⏱ ' : '■ ') + done.reached) : String(lv ? lv.a : 0);
+    } else {
+      const tot = (done && done.total) || (lv && lv.b) || 0;
+      val = done ? done.found : lv ? lv.a : 0;
+      frac = tot ? val / tot : 0;
+      label = done ? (done.complete ? '✓ ' + done.time.toFixed(1) + ' s' : (s.mode === 'timed' ? '⏱ ' : '■ ') + done.found + '/' + done.total) : val + (tot ? '/' + tot : '');
+    }
+    if (done) cls = done.complete ? ' fin' : ' stop';
+    rows.push({ p, val, frac, label, cls, t: done && done.complete ? done.time : 1e9 });
+  }
+  if (!rows.length) return '';
+  rows.sort((x, y) => y.val - x.val || x.t - y.t || x.p.name.localeCompare(y.p.name));
+  const head = g === 'num' ? L('Classifica dal vivo · numero raggiunto', 'Live ranking · number reached') : L('Classifica dal vivo · strumenti trovati', 'Live ranking · tools found');
+  return `<div class="rc${big ? ' big' : ''}"><div class="rc-h">${head}${started ? '' : ' · ' + L('in partenza…', 'starting…')}</div>${rows.map((x, i) =>
+    `<div class="rc-r${x.cls}"><span class="rc-n">${i + 1}</span><span class="rc-name">${esc(x.p.name)}${x.p.team ? ` <small>${esc(x.p.team)}</small>` : ''}</span><span class="rc-t"><span style="width:${Math.min(100, x.frac * 100)}%"></span></span><b class="rc-v">${x.label}</b></div>`).join('')}</div>`;
 }
 function renderPlayers() {
   const s = RG.snap.session, g = s.game, ps = RG.snap.players.slice().sort((a, b) => (a.team || a.name).localeCompare(b.team || b.name) || a.name.localeCompare(b.name));
@@ -431,7 +480,7 @@ function fillBoard() {
     } else if (s.status === 'live') {
       const pr = progress(), tot = Math.max(pr.online, pr.done.length) || 1;
       main = `<div class="card"><h1 class="bd-title">${esc(info.t)}</h1><div class="bd-big rg-clock bd-cd"></div>
-        <p class="bd-sub">${L('Hanno finito', 'Finished')}: <b>${pr.done.length}</b> / ${tot}</p><div class="rg-prog"><div style="width:${pr.done.length / tot * 100}%"></div></div></div>`;
+        <p class="bd-sub">${L('Hanno finito', 'Finished')}: <b>${pr.done.length}</b> / ${tot}</p><div class="rg-prog"><div style="width:${pr.done.length / tot * 100}%"></div></div>${raceHTML(true)}</div>`;
     } else {
       const x = classStats()[s.step];
       main = `<div class="card"><h1 class="bd-title">${esc(info.t)}</h1><p class="bd-sub">${lowerBetter(g, s.mode) ? L('Tempo medio della classe', 'Class mean time') : L('Media della classe', 'Class mean')}:

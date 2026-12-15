@@ -104,6 +104,10 @@ const ctl = (a, extra = '') => req('POST', `/api/ctl?pin=${PIN}&a=${a}${extra}`)
   check((await req('POST', '/api/result?p=abcdef02', { game: 'num', step: 1, run, r: { score: 5 } })).status === 409, 'risultato di un altro passo rifiutato');
   check((await req('POST', '/api/result?p=abcdef02', { game: 'bench', step: 0, run, r: { bench: 3 } })).status === 409, 'risultato di un altro gioco rifiutato');
   check((await req('POST', '/api/result?p=zzzzzz99', { game: 'num', step: 0, run, r: {} })).status === 404, 'studente sconosciuto rifiutato');
+  check((await req('POST', '/api/progress?p=abcdef02', { game: 'num', step: 0, run, a: 15, b: 15 })).json.ok, 'avanzamento dal vivo accettato');
+  await waitFor(() => { const p = w.last('snap').players.find(x => x.pid === 'abcdef02'); return p && p.live && p.live.a === 15; }, 'regia vede l\'avanzamento');
+  check(true, 'la regia vede «arrivato al 15» di Bruno');
+  check((await req('POST', '/api/progress?p=abcdef02', { game: 'num', step: 3, run, a: 1, b: 1 })).status === 409, 'avanzamento di un altro passo rifiutato');
   await ctl('close');
   check((await req('POST', '/api/result?p=abcdef02', { game: 'num', step: 0, run, r: { score: 12, reached: 12, time: 20, complete: false } })).json.ok, 'risultato accettato anche a passo chiuso (passo interrotto)');
   await waitFor(() => { const s = w.last('snap'); const p = s.players.find(x => x.pid === 'abcdef02'); return p && p.results.num && p.results.num[0]; }, 'regia riceve i risultati');
