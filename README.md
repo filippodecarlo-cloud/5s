@@ -11,7 +11,7 @@ Suoni in tutti i giochi, con pulsante 🔊/🔇 (ricordato in `localStorage` `sn
 
 Due modi di usarlo, **con lo stesso `index.html`**:
 - **Gioco singolo** su GitHub Pages (https://filippodecarlo-cloud.github.io/5s/): ognuno gioca da solo.
-- **5S Live (in aula)**: il docente guida la classe da una regia, gli studenti giocano dal proprio telefono o PC. Serve `server.js` (Node, nessuna dipendenza), pubblicato su Render come gli altri giochi a squadre (Spaghetti Zero, Factory Challenge, KanbanGame).
+- **5S Live (in aula)**: https://fives-live.onrender.com (regia `?docente=lean`, lavagna `?docente=lean&lavagna=1`). Il docente guida la classe da una regia, gli studenti giocano dal proprio telefono o PC. Serve `server.js` (Node, nessuna dipendenza), pubblicato su Render come gli altri giochi a squadre (Spaghetti Zero, Factory Challenge, KanbanGame).
 
 ## File
 - `index.html` — tutto il gioco. Per la versione in aula contiene solo pochi agganci:
@@ -41,6 +41,6 @@ Due modi di usarlo, **con lo stesso `index.html`**:
 
 ## Pubblicazione
 - Gioco singolo: push sul ramo `main` → GitHub Pages in 1-2 minuti.
-- 5S Live: Render (piano free, Frankfurt) con il Blueprint `render.yaml`, creato una volta dal pannello di Render (New → Blueprint → repository); poi ogni push su `main` ripubblica. Sul piano gratuito il server si addormenta dopo 15 minuti senza connessioni (primo accesso ~1 minuto) e all'avvio la memoria è vuota: scaricare il CSV prima di spegnere.
+- 5S Live: Render (workspace `labarena`, piano free, Frankfurt), servizio `5s-live` creato il 15/12/2026 dal Blueprint `render.yaml` usando l'indirizzo pubblico del repository. **Dopo un push non si ripubblica da solo**: nel pannello di Render, servizio 5s-live → «Manual Deploy» → «Deploy latest commit» (oppure autorizzare il repository `5s` nell'app GitHub di Render, così i push si pubblicano da soli). Sul piano gratuito il server si addormenta dopo 15 minuti senza connessioni (primo accesso ~1 minuto) e all'avvio la memoria è vuota: scaricare il CSV prima di spegnere.
 
 © 2026 Filippo De Carlo. Tutti i diritti riservati.
