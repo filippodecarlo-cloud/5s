@@ -1,0 +1,17 @@
+# 5S Live — versione in aula del serious game 5S (regia del docente + studenti).
+# Si crea una volta sola dal pannello di Render: New → Blueprint → questo repository.
+# Il gioco parte SPENTO a ogni avvio: lo accende il docente dalla regia (?docente=PIN).
+services:
+  - type: web
+    name: 5s-live
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: "true"
+    startCommand: node server.js
+    healthCheckPath: /api/ping
+    envVars:
+      - key: DOCENTE_PIN
+        value: lean
+      - key: FS_OPEN_HOURS
+        value: "4"

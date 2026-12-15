@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!--FIVES-TEAM-->
 <style>
 :root{--blue:#1b4fa0;--bg:#f4f6f9;--ink:#1e2a38;--ok:#1e9e58;--bad:#d04040;--wood:#d4a373}
 *{box-sizing:border-box}
@@ -88,6 +89,7 @@ table.deb th{background:#eef3fb;color:var(--blue)}
   <h1 id="htitle">Serious Games 5S</h1>
   <div class="hbtns">
     <button class="langbtn" id="bmenu" onclick="go(showHome)">Menu</button>
+    <button class="langbtn" id="bsnd" onclick="toggleSound()" title="">🔊</button>
     <button class="langbtn" id="bit" onclick="setLang('it')">IT</button>
     <button class="langbtn" id="ben" onclick="setLang('en')">EN</button>
   </div>
@@ -103,7 +105,7 @@ it:{
  toolsGame:"Gioco di Azione Rapida",toolsDesc:"Sei un operatore a postazione fissa: trova gli strumenti necessari nei cassetti, il più in fretta possibile.",
  benchGame:"Officina 5S",benchDesc:"Un banco di lavoro da riorganizzare applicando le 5S fase per fase: separa, ordina, pulisci, standardizza, mantieni.",
  play:"Gioca",start:"Via!",find:"Trova:",timeup:"Tempo scaduto!",done:"Completato!",reached:"Sei arrivato al numero",
- foundLbl:"Strumenti trovati",errors:"Tocchi sbagliati",cont:"Continua",results:"Risultati finali",debrief:"Debrief 5S",
+ foundLbl:"Strumenti trovati",errors:"Tocchi sbagliati",cont:"Continua",results:"Risultati finali",debrief:"Debrief 5S",soundOn:"Audio attivo (tocca per silenziare)",soundOff:"Audio disattivato (tocca per attivare)",
  playAgain:"Rigioca",menu:"Menu",required:"Strumenti richiesti",secs:"s",monthsLabel:"Mesi senza audit",
  modeTitle:"Scegli la modalità di gioco",modeFree:"Gioco libero",modeFreeDesc:"Senza limite di tempo: completa il compito, misuriamo quanto ci metti. Ideale per il confronto tra round.",
  modeTimed:"Contro il tempo",modeTimedDescN:"20 secondi a round: arriva al numero più alto che puoi.",modeTimedDescT:"30 secondi a fase: trova più strumenti che puoi.",
@@ -146,6 +148,8 @@ it:{
  wbChartNote:"Tempo di prelievo dopo ogni fase. Crolla con Seiri (meno cose) e Seiton (un posto per ognuna); con Seiketsu e Shitsuke resta basso e stabile: le ultime due S non aumentano la velocità, la mantengono. È lo stesso messaggio degli altri due giochi, visto dall'altra parte.",
  wbBenchTitle:"Prova di prelievo",wbBenchHint:"Tocca lo strumento richiesto il più in fretta possibile.",wbStopwatch:"⏱ Cronometro avviato",
  wbBaseTitle:"Prova di prelievo · banco di partenza",wbBaseLbl:"Partenza (caos)",
+ wbSeisoFlag:"Anomalia emersa: toccala per segnalarla",wbSeisoFlagged:"Anomalia segnalata ✓",
+ wbAnMissing:"Mancante",wbAnRotated:"Girato",wbAnFaded:"Scolorito",
  wbRetrieval:"Tempo per trovare lo strumento richiesto sul banco così com'è ora:",wbApply:"Applica lo standard a ogni strumento (tocca): colore per tipo + nome",
  wbLblText:"Solo testo",wbLblCode:"Solo codice",wbLblStd:"Icona + Colore + Testo",
  wbNeededTitle:"Strumenti necessari",wbLegendNote:"Tieni solo questi (un esemplare per tipo). Gli occasionali (🔪 🧲 🔩) vanno messi a lato; tutto il resto è rifiuto.",
@@ -158,7 +162,7 @@ en:{
  toolsGame:"Quick Action Game",toolsDesc:"You are an operator at a fixed workstation: find the required tools in the drawers as fast as you can.",
  benchGame:"5S Workbench",benchDesc:"A workbench to reorganize by applying 5S phase by phase: sort, set in order, shine, standardize, sustain.",
  play:"Play",start:"Go!",find:"Find:",timeup:"Time's up!",done:"Completed!",reached:"You reached number",
- foundLbl:"Tools found",errors:"Wrong taps",cont:"Continue",results:"Final results",debrief:"5S Debrief",
+ foundLbl:"Tools found",errors:"Wrong taps",cont:"Continue",results:"Final results",debrief:"5S Debrief",soundOn:"Sound on (tap to mute)",soundOff:"Sound off (tap to unmute)",
  playAgain:"Play again",menu:"Menu",required:"Required tools",secs:"s",monthsLabel:"Months without audit",
  modeTitle:"Choose game mode",modeFree:"Free play",modeFreeDesc:"No time limit: complete the task, we measure how long it takes. Ideal for comparing rounds.",
  modeTimed:"Against the clock",modeTimedDescN:"20 seconds per round: reach the highest number you can.",modeTimedDescT:"30 seconds per stage: find as many tools as you can.",
@@ -201,6 +205,8 @@ en:{
  wbChartNote:"Retrieval time after each phase. It drops with Seiri (less stuff) and Seiton (a place for each); with Seiketsu and Shitsuke it stays low and stable: the last two S's don't add speed, they keep it. Same message as the other two games, seen from the other side.",
  wbBenchTitle:"Retrieval test",wbBenchHint:"Tap the requested tool as fast as you can.",wbStopwatch:"⏱ Stopwatch running",
  wbBaseTitle:"Retrieval test · starting bench",wbBaseLbl:"Start (chaos)",
+ wbSeisoFlag:"Anomaly surfaced: tap it to flag it",wbSeisoFlagged:"Anomaly flagged ✓",
+ wbAnMissing:"Missing",wbAnRotated:"Rotated",wbAnFaded:"Faded",
  wbRetrieval:"Time to find the requested tool on the bench as it is now:",wbApply:"Apply the standard to each tool (tap): colour by type + name",
  wbLblText:"Text only",wbLblCode:"Code only",wbLblStd:"Icon + Colour + Text",
  wbNeededTitle:"Needed tools",wbLegendNote:"Keep only these (one of each). The occasional ones (🔪 🧲 🔩) go to the side; everything else is waste.",
@@ -213,7 +219,7 @@ const $=s=>document.querySelector(s);
 const app=document.getElementById('app');
 let cur={fn:null,args:[]};
 function go(fn){const args=Array.prototype.slice.call(arguments,1);stopTimers();cur={fn,args};fn.apply(null,args);}
-function setLang(l){lang=l;document.getElementById('bit').classList.toggle('active',l==='it');document.getElementById('ben').classList.toggle('active',l==='en');document.getElementById('htitle').textContent=t('appTitle');document.getElementById('bmenu').textContent=t('menu');if(cur.fn)go.apply(null,[cur.fn].concat(cur.args));}
+function setLang(l){lang=l;document.getElementById('bit').classList.toggle('active',l==='it');document.getElementById('ben').classList.toggle('active',l==='en');document.getElementById('htitle').textContent=t('appTitle');document.getElementById('bmenu').textContent=t('menu');applySoundBtn();if(cur.fn)go.apply(null,[cur.fn].concat(cur.args));}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const tmp=a[i];a[i]=a[j];a[j]=tmp;}return a;}
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -335,8 +341,8 @@ function playNumRound(){
  updNTimer();
 }
 function updNTimer(){const b=$('#tbar'),sx=$('#tsec');if(!b)return;if(NG.mode==='timed'){b.style.width=(NG.timeLeft/N_LIMIT*100)+'%';b.classList.toggle('low',NG.timeLeft<5);sx.textContent=fmtClock(NG.timeLeft);}else{const el=(Date.now()-NG.t0)/1000;b.style.width=Math.min(100,el/60*100)+'%';sx.textContent=fmtClock(el);}}
-function numClick(e){const n=+e.target.dataset.n;if(n===NG.next){e.target.classList.add('found');NG.next++;if(NG.next>NG.seekEnd){endNumRound(true);return;}$('#target').textContent=t('find')+' '+NG.next;}else{e.target.classList.add('bad');setTimeout(()=>e.target.classList.remove('bad'),350);}}
-function endNumRound(complete){clearInterval(NG.timer);NG.timer=null;const time=(Date.now()-NG.t0)/1000;NG.results.push({score:NG.next-NG.seekLo,reached:NG.next-1,time,complete});go(showNumResult);}
+function numClick(e){const n=+e.target.dataset.n;if(n===NG.next){wbSound('click');e.target.classList.add('found');NG.next++;if(NG.next>NG.seekEnd){endNumRound(true);return;}$('#target').textContent=t('find')+' '+NG.next;}else{wbSound('error');e.target.classList.add('bad');setTimeout(()=>e.target.classList.remove('bad'),350);}}
+function endNumRound(complete){clearInterval(NG.timer);NG.timer=null;wbSound(complete?'success':'error');const time=(Date.now()-NG.t0)/1000;NG.results.push({score:NG.next-NG.seekLo,reached:NG.next-1,time,complete});if(window.TEAM&&TEAM.done('num',NG.round,NG.results[NG.results.length-1]))return;go(showNumResult);}
 function showNumResult(){
  const i=NG.round,r=t('nr')[i],res=NG.results[NG.results.length-1],last=i===NCFG.length-1;let head;
  if(NG.mode==='free'){head=`🎉 ${t('done')}<div class="bigscore">${res.time.toFixed(1)} <span style="font-size:18px;color:#5d6a7a">${t('secs')}</span></div><p class="muted">${t('timeResult')}.</p>`;}
@@ -346,7 +352,7 @@ function showNumResult(){
 }
 function showNumFinal(){
  let rows,note;
- if(NG.mode==='free'){const maxT=Math.max.apply(null,NG.results.map(r=>r.time));
+ if(NG.mode==='free'){const maxT=Math.max.apply(null,NG.results.filter(Boolean).map(r=>r.time));
   rows=NG.results.map((r,i)=>{const lbl='R'+(i+1)+' · '+t('nDebrief')[i][1].split(' / ')[0];return `<div class="row"><div class="lbl">${lbl}</div><div class="track"><div class="fill" style="width:${Math.max(9,r.time/maxT*100)}%">${r.time.toFixed(1)}${t('secs')}</div></div></div>`;}).join('');
   note=t('shorterBetter')+' '+t('chartNote');}
  else{rows=NG.results.map((r,i)=>{const lbl='R'+(i+1)+' · '+t('nDebrief')[i][1].split(' / ')[0];return `<div class="row"><div class="lbl">${lbl}</div><div class="track"><div class="fill" style="width:${Math.max(7,r.score/49*100)}%">${r.score}</div></div></div>`;}).join('');note=t('chartNote');}
@@ -421,11 +427,11 @@ function playToolStage(){
 }
 function toolClick(el,it){
  const def=deptDef(TSTAGE[TG.stage].dept);
- if(it.kind==='req'&&TG.counts[it.type]<def[it.type].req){TG.counts[it.type]++;TG.found++;el.classList.add('found');const chk=document.createElement('span');chk.className='chk';chk.textContent='✅';el.appendChild(chk);$('#cnt-'+it.type).textContent=TG.counts[it.type]+'/'+def[it.type].req;if(TG.counts[it.type]===def[it.type].req)$('#cr-'+it.type).classList.add('done');$('#tfound').textContent=t('foundLbl')+': '+TG.found+'/'+TG.total;if(TG.found===TG.total)endToolStage(true);}
- else{TG.errors++;el.classList.add('bad');setTimeout(()=>el.classList.remove('bad'),350);}
+ if(it.kind==='req'&&TG.counts[it.type]<def[it.type].req){wbSound('click');TG.counts[it.type]++;TG.found++;el.classList.add('found');const chk=document.createElement('span');chk.className='chk';chk.textContent='✅';el.appendChild(chk);$('#cnt-'+it.type).textContent=TG.counts[it.type]+'/'+def[it.type].req;if(TG.counts[it.type]===def[it.type].req)$('#cr-'+it.type).classList.add('done');$('#tfound').textContent=t('foundLbl')+': '+TG.found+'/'+TG.total;if(TG.found===TG.total)endToolStage(true);}
+ else{wbSound('error');TG.errors++;el.classList.add('bad');setTimeout(()=>el.classList.remove('bad'),350);}
 }
 function updTTimer(){const b=$('#tbar2'),sx=$('#tsec2');if(!b)return;if(TG.mode==='timed'){b.style.width=(TG.timeLeft/T_LIMIT*100)+'%';b.classList.toggle('low',TG.timeLeft<6);sx.textContent=fmtClock(TG.timeLeft);}else{const el=(Date.now()-TG.t0)/1000;b.style.width=Math.min(100,el/60*100)+'%';sx.textContent=fmtClock(el);}}
-function endToolStage(complete){clearInterval(TG.timer);TG.timer=null;const time=(Date.now()-TG.t0)/1000;TG.results.push({found:TG.found,total:TG.total,time,complete,errors:TG.errors});go(showToolResult);}
+function endToolStage(complete){clearInterval(TG.timer);TG.timer=null;wbSound(complete?'success':'error');const time=(Date.now()-TG.t0)/1000;TG.results.push({found:TG.found,total:TG.total,time,complete,errors:TG.errors});if(window.TEAM&&TEAM.done('tools',TG.stage,TG.results[TG.results.length-1]))return;go(showToolResult);}
 function showToolResult(){
  const i=TG.stage,s=t('ts')[i],last=i===TSTAGE.length-1,r=TG.results[TG.results.length-1];
  const head=r.complete?`🎉 ${t('done')} <span class="bigscore" style="display:block">${r.time.toFixed(1)} ${t('secs')}</span>`:`⏱ ${t('timeup')} <span class="bigscore" style="display:block">${r.found} / ${r.total}</span>`;
@@ -434,7 +440,7 @@ function showToolResult(){
 }
 function showToolFinal(){
  let rows,note;const lblP=lang==='it'?'F':'S';
- if(TG.mode==='free'){const maxT=Math.max.apply(null,TG.results.map(r=>r.time));rows=TG.results.map((r,i)=>`<div class="row"><div class="lbl">${lblP}${i+1}</div><div class="track"><div class="fill" style="width:${Math.max(9,r.time/maxT*100)}%">${r.time.toFixed(1)}${t('secs')}</div></div></div>`).join('');note=t('shorterBetter')+' '+t('toolsChartNote');}
+ if(TG.mode==='free'){const maxT=Math.max.apply(null,TG.results.filter(Boolean).map(r=>r.time));rows=TG.results.map((r,i)=>`<div class="row"><div class="lbl">${lblP}${i+1}</div><div class="track"><div class="fill" style="width:${Math.max(9,r.time/maxT*100)}%">${r.time.toFixed(1)}${t('secs')}</div></div></div>`).join('');note=t('shorterBetter')+' '+t('toolsChartNote');}
  else{rows=TG.results.map((r,i)=>{const val=r.complete?(r.time.toFixed(1)+' '+t('secs')):(r.found+'/'+r.total);const pct=r.complete?Math.max(9,(1-r.time/T_LIMIT)*100):Math.max(9,r.found/r.total*50);return `<div class="row"><div class="lbl">${lblP}${i+1}</div><div class="track"><div class="fill" style="width:${pct}%">${val}</div></div></div>`;}).join('');note=t('toolsChartNote');}
  const deb=t('tDebrief').map(d=>`<tr><td>${d[0]}</td><td>${d[1]}</td><td>${d[2]}</td></tr>`).join('');
  app.innerHTML=`<div class="card"><h2>${t('results')} — ${t('toolsGame')}</h2><div class="bars">${rows}</div><p class="muted">${note}</p></div>
@@ -443,8 +449,10 @@ function showToolFinal(){
 }
 
 /* ====== OFFICINA (gioco 3) ====== */
-let audioCtx=null;
-function wbSound(type){try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);const n=audioCtx.currentTime;if(type==='success'){o.type='sine';o.frequency.setValueAtTime(500,n);o.frequency.exponentialRampToValueAtTime(1000,n+0.1);g.gain.setValueAtTime(0.08,n);g.gain.exponentialRampToValueAtTime(0.01,n+0.3);o.start(n);o.stop(n+0.3);}else if(type==='error'){o.type='sawtooth';o.frequency.setValueAtTime(150,n);o.frequency.linearRampToValueAtTime(100,n+0.2);g.gain.setValueAtTime(0.08,n);g.gain.linearRampToValueAtTime(0.01,n+0.2);o.start(n);o.stop(n+0.2);}else{o.type='triangle';o.frequency.setValueAtTime(800,n);g.gain.setValueAtTime(0.04,n);g.gain.exponentialRampToValueAtTime(0.001,n+0.05);o.start(n);o.stop(n+0.05);}}catch(e){}}
+let audioCtx=null,soundOn=true;
+function applySoundBtn(){const b=document.getElementById('bsnd');if(b){b.textContent=soundOn?'🔊':'🔇';b.title=soundOn?t('soundOn'):t('soundOff');}}
+function toggleSound(){soundOn=!soundOn;try{localStorage.setItem('snd5s',soundOn?'1':'0');}catch(e){}applySoundBtn();if(soundOn)wbSound('click');}
+function wbSound(type){if(!soundOn)return;try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);const n=audioCtx.currentTime;if(type==='success'){o.type='sine';o.frequency.setValueAtTime(500,n);o.frequency.exponentialRampToValueAtTime(1000,n+0.1);g.gain.setValueAtTime(0.08,n);g.gain.exponentialRampToValueAtTime(0.01,n+0.3);o.start(n);o.stop(n+0.3);}else if(type==='error'){o.type='sawtooth';o.frequency.setValueAtTime(150,n);o.frequency.linearRampToValueAtTime(100,n+0.2);g.gain.setValueAtTime(0.08,n);g.gain.linearRampToValueAtTime(0.01,n+0.2);o.start(n);o.stop(n+0.2);}else{o.type='triangle';o.frequency.setValueAtTime(800,n);g.gain.setValueAtTime(0.04,n);g.gain.exponentialRampToValueAtTime(0.001,n+0.05);o.start(n);o.stop(n+0.05);}}catch(e){}}
 const WTOOLS=[{k:'hammer',e:'🔨'},{k:'wrench',e:'🔧'},{k:'driver',e:'🪛'},{k:'saw',e:'🪚'},{k:'ruler',e:'📏'},{k:'scissors',e:'✂️'},{k:'flashlight',e:'🔦'},{k:'brush',e:'🖌️'}];
 const WTRASH=['🍎','🍌','📱','🎧','☕','🔑'];
 const WOCC=['🔪','🧲','🔩'];
@@ -471,7 +479,7 @@ function wbHit(next){clearInterval(WB.timer);WB.timer=null;wbSound('success');WB
 function wbBaseline(){
  WB.mistakes=0;const target=WB.layout[Math.floor(Math.random()*8)];
  const surf=wbBenchShell(target.e,t('wbBaseTitle'));
- const place=(emoji,x,y,rot,hit)=>{const s=wbObj(surf,emoji,x,y,{rot,size:30});if(hit)s.style.zIndex='5';s.onclick=()=>{if(hit)wbHit(()=>go(showWbIntro,0));else{wbSound('error');WB.mistakes++;s.style.filter='drop-shadow(0 0 8px red)';setTimeout(()=>s.style.filter='',300);}};};
+ const place=(emoji,x,y,rot,hit)=>{const s=wbObj(surf,emoji,x,y,{rot,size:30});if(hit)s.style.zIndex='5';s.onclick=()=>{if(hit)wbHit(()=>{if(window.TEAM&&TEAM.done('bench',0,WB.results[WB.results.length-1]))return;go(showWbIntro,0);});else{wbSound('error');WB.mistakes++;s.style.filter='drop-shadow(0 0 8px red)';setTimeout(()=>s.style.filter='',300);}};};
  WB.layout.forEach(o=>place(o.e,o.x,o.y,o.rot,o.k===target.k));
  const mess=[];for(let n=0;n<6;n++){const o=WTOOLS[Math.floor(Math.random()*WTOOLS.length)];mess.push({e:o.e,hit:o.k===target.k});}
  WTRASH.forEach(e=>mess.push({e,hit:false}));WOCC.forEach(e=>mess.push({e,hit:false}));
@@ -483,12 +491,12 @@ function showWbBench(){
  const target=WB.layout[Math.floor(Math.random()*8)];
  const surf=wbBenchShell(target.e,t('wbBenchTitle'));
  WB.layout.forEach(o=>{const s=wbObj(surf,o.e,o.x,o.y,{rot:o.rot,size:30,hue:WB.colored?WHUE[o.k]:null});s.onclick=()=>{
-   if(o.k===target.k)wbHit(()=>go(showWbResult));
+   if(o.k===target.k)wbHit(()=>{if(window.TEAM&&TEAM.done('bench',WB.i+1,WB.results[WB.results.length-1]))return;go(showWbResult);});
    else{wbSound('error');WB.mistakes++;const base=WB.colored?`hue-rotate(${WHUE[o.k]}deg) saturate(1.4) `:'';s.style.filter=base+'drop-shadow(0 0 8px red)';setTimeout(()=>s.style.filter=base.trim(),300);}};});
  wbStartTimer();
 }
 function showWbResult(){const i=WB.i,p=t('wbPhase')[i],r=WB.results[WB.results.length-1],last=i===4;app.innerHTML=`<div class="card"><h2>${p.t}</h2><p class="muted">${t('wbRetrieval')}</p><div class="bigscore">${r.bench.toFixed(1)} <span style="font-size:18px;color:#5d6a7a">${t('secs')}</span></div><div class="lesson">${p.l}</div><p style="margin-top:16px"><button class="btn" onclick="${last?'go(showWbFinal)':'go(showWbIntro,'+(i+1)+')'}">${t('cont')}</button></p></div>`;}
-function showWbFinal(){const maxT=Math.max.apply(null,WB.results.map(r=>r.bench)),names=t('wbDeb'),clabels=[t('wbBaseLbl')].concat(names.map(d=>d[0]));const rows=WB.results.map((r,i)=>`<div class="row"><div class="lbl">${clabels[i]||''}</div><div class="track"><div class="fill" style="width:${Math.max(9,r.bench/maxT*100)}%">${r.bench.toFixed(1)}${t('secs')}</div></div></div>`).join('');const deb=names.map(d=>`<tr><td>${d[0]}</td><td>${d[1]}</td><td>${d[2]}</td></tr>`).join('');app.innerHTML=`<div class="card"><h2>${t('results')} — ${t('benchGame')}</h2><div class="bars">${rows}</div><p class="muted">${t('shorterBetter')} ${t('wbChartNote')}</p></div><div class="card"><h2>${t('debrief')}</h2><table class="deb"><tr><th>5S</th><th></th><th></th></tr>${deb}</table><p style="margin-top:14px"><button class="btn" onclick="go(startWorkbench)">${t('playAgain')}</button> <button class="btn sec" onclick="go(showHome)">${t('menu')}</button></p></div>`;}
+function showWbFinal(){const maxT=Math.max.apply(null,WB.results.filter(Boolean).map(r=>r.bench)),names=t('wbDeb'),clabels=[t('wbBaseLbl')].concat(names.map(d=>d[0]));const rows=WB.results.map((r,i)=>`<div class="row"><div class="lbl">${clabels[i]||''}</div><div class="track"><div class="fill" style="width:${Math.max(9,r.bench/maxT*100)}%">${r.bench.toFixed(1)}${t('secs')}</div></div></div>`).join('');const deb=names.map(d=>`<tr><td>${d[0]}</td><td>${d[1]}</td><td>${d[2]}</td></tr>`).join('');app.innerHTML=`<div class="card"><h2>${t('results')} — ${t('benchGame')}</h2><div class="bars">${rows}</div><p class="muted">${t('shorterBetter')} ${t('wbChartNote')}</p></div><div class="card"><h2>${t('debrief')}</h2><table class="deb"><tr><th>5S</th><th></th><th></th></tr>${deb}</table><p style="margin-top:14px"><button class="btn" onclick="go(startWorkbench)">${t('playAgain')}</button> <button class="btn sec" onclick="go(showHome)">${t('menu')}</button></p></div>`;}
 function wbObj(surf,emoji,x,y,opts){opts=opts||{};const s=document.createElement('span');s.className='obj';s.textContent=emoji;s.style.left=x+'%';s.style.top=y+'%';let tr='translate(-50%,-50%)';if(opts.rot)tr+=` rotate(${opts.rot}deg)`;s.style.transform=tr;let f='';if(opts.gray)f='grayscale(1) opacity(.55)';else if(opts.hue!=null)f=`hue-rotate(${opts.hue}deg) saturate(1.4)`;if(f)s.style.filter=f;if(opts.size)s.style.fontSize=opts.size+'px';surf.appendChild(s);return s;}
 function wbScatter(n){const cols=Math.ceil(Math.sqrt(n*1.7)),rows=Math.ceil(n/cols),cells=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)cells.push([c,r]);shuffle(cells);const out=[];for(let k=0;k<n;k++){const c=cells[k][0],r=cells[k][1];out.push({x:cl((c+0.5+rnd(-0.25,0.25))/cols*100,8,92),y:cl((r+0.5+rnd(-0.25,0.25))/rows*100,12,88)});}return out;}
 function wbSeiri(surf){
@@ -536,14 +544,16 @@ function wbDraggable(el,surf){
 }
 function wbSeiso(surf){
  WB.layout.forEach(o=>wbObj(surf,o.e,o.x,o.y,{size:26,hue:WB.colored?WHUE[o.k]:null}));
- const pos=[{x:30,y:30},{x:66,y:34},{x:26,y:64},{x:74,y:64}];WB.stainsLeft=pos.length;WB.defectFound=false;const di=Math.floor(Math.random()*pos.length);
+ const pos=[{x:30,y:30},{x:66,y:34},{x:26,y:64},{x:74,y:64}];WB.stainsLeft=pos.length;WB.defectFound=false;const di=Math.floor(Math.random()*pos.length);let revealed=false;
+ const upd=()=>{const g=$('#wbgoal');if(!g)return;const cleaned=pos.length-WB.stainsLeft;let s=`${t('wbGoal')[2]} · ${cleaned}/${pos.length}`;if(revealed)s+=WB.defectFound?` · ${t('wbSeisoFlagged')}`:` · ⚠️ ${t('wbSeisoFlag')}`;g.textContent=s;g.style.color=(revealed&&!WB.defectFound)?'var(--bad)':'';};
  pos.forEach((p,i)=>{const st=document.createElement('div');st.className='stain';st.style.left=p.x+'%';st.style.top=p.y+'%';st.dataset.h='0';
   st.onclick=()=>{const h=+st.dataset.h+1;st.dataset.h=h;wbSound('click');const sc=1-h*0.34;
    if(sc<=0.05){st.remove();WB.stainsLeft--;
-    if(i===di){const d=document.createElement('span');d.className='defect';d.textContent='⚠️';d.style.left=p.x+'%';d.style.top=p.y+'%';d.onclick=()=>{if(WB.defectFound)return;WB.defectFound=true;wbSound('success');d.style.animation='none';d.style.filter='drop-shadow(0 0 8px #16a34a)';wbSeisoCheck();};surf.appendChild(d);wbSound('error');}
-    wbSeisoCheck();}
+    if(i===di){revealed=true;const d=document.createElement('span');d.className='defect';d.textContent='⚠️';d.style.left=p.x+'%';d.style.top=p.y+'%';d.onclick=()=>{if(WB.defectFound)return;WB.defectFound=true;wbSound('success');d.style.animation='none';d.style.filter='drop-shadow(0 0 8px #16a34a)';upd();wbSeisoCheck();};surf.appendChild(d);wbSound('error');}
+    upd();wbSeisoCheck();}
    else st.style.transform=`translate(-50%,-50%) scale(${sc})`;};
   surf.appendChild(st);});
+ upd();
 }
 function wbSeisoCheck(){if(WB.stainsLeft<=0&&WB.defectFound)setTimeout(wbAfterPhase,400);}
 function wbSeiketsu(surf){
@@ -565,18 +575,24 @@ function wbSeiketsuApply(surf){
 }
 function wbShitsuke(surf){
  const an=shuffle([0,1,2,3,4,5,6,7]).slice(0,3),missing=an[0],rotated=an[1],gray=an[2];WB.found=0;
+ const found={missing:false,rotated:false,faded:false};
+ const upd=()=>{const g=$('#wbgoal');if(!g)return;const chip=(on,txt)=>`<span style="padding:2px 8px;border-radius:9px;margin-right:5px;font-size:13px;white-space:nowrap;${on?'background:#16a34a;color:#fff':'background:#e5e7eb;color:#6b7280'}">${on?'✅':'⬜'} ${txt}</span>`;g.innerHTML=`${t('find')} ${chip(found.missing,t('wbAnMissing'))}${chip(found.rotated,t('wbAnRotated'))}${chip(found.faded,t('wbAnFaded'))}`;};
+ const tag=(x,y,txt)=>{const l=document.createElement('span');l.className='stdtag';l.style.left=x+'%';l.style.top=(y+12)+'%';l.style.background='#16a34a';l.style.color='#fff';l.textContent=txt;surf.appendChild(l);};
  WB.layout.forEach((o,i)=>{
   const sl=document.createElement('span');sl.className='slot';sl.textContent=o.e;sl.style.left=o.x+'%';sl.style.top=o.y+'%';sl.style.transform='translate(-50%,-50%)';surf.appendChild(sl);
-  if(i===missing){sl.style.cursor='pointer';sl.onclick=()=>{if(sl.dataset.f)return;sl.dataset.f=1;sl.classList.add('anom');wbSound('success');wbAud();};return;}
-  const s=wbObj(surf,o.e,o.x,o.y,{rot:i===rotated?180:0,gray:i===gray,hue:(i!==gray&&WB.colored)?WHUE[o.k]:null});
-  if(i===rotated||i===gray){s.onclick=()=>{if(s.dataset.f)return;s.dataset.f=1;s.classList.add('anom');wbSound('success');wbAud();};}
+  if(i===missing){sl.style.cursor='pointer';sl.onclick=()=>{if(sl.dataset.f)return;sl.dataset.f=1;sl.classList.add('anom');found.missing=true;tag(o.x,o.y,t('wbAnMissing'));wbSound('success');upd();wbAud();};return;}
+  const s=wbObj(surf,o.e,o.x,o.y,{rot:i===rotated?135:0,gray:i===gray,hue:(i!==gray&&WB.colored)?WHUE[o.k]:null});
+  if(i===gray)s.style.filter='grayscale(1) opacity(.4)';
+  if(i===rotated||i===gray){s.style.cursor='pointer';s.onclick=()=>{if(s.dataset.f)return;s.dataset.f=1;s.classList.add('anom');if(i===rotated){found.rotated=true;tag(o.x,o.y,t('wbAnRotated'));}else{found.faded=true;tag(o.x,o.y,t('wbAnFaded'));}wbSound('success');upd();wbAud();};}
   else{s.onclick=()=>{wbSound('error');WB.mistakes++;const f=s.style.filter;s.style.filter='drop-shadow(0 0 8px red)';setTimeout(()=>s.style.filter=f,400);};}
  });
+ upd();
 }
 function wbAud(){WB.found++;if(WB.found>=3)setTimeout(wbAfterPhase,400);}
 
-setLang('it');
-go(showHome);
+try{soundOn=localStorage.getItem('snd5s')!=='0';}catch(e){}
+setLang('it');applySoundBtn();
+if(!window.FIVES_TEAM)go(showHome);
 </script>
 </body>
 </html>
