@@ -111,8 +111,8 @@ function stepInfo(game, k) {
   if (game === 'tools') return t('ts')[k];
   if (k === 0) return {
     t: t('wbBaseTitle'),
-    d: L('Il banco di partenza è nel caos: attrezzi sparsi, doppioni, rifiuti e sporco. Ognuno trova lo strumento indicato il più in fretta possibile: è il tempo da battere.',
-      'The starting bench is chaos: scattered tools, duplicates, waste and dirt. Everyone finds the requested tool as fast as they can: this is the time to beat.'),
+    d: L('Il banco di partenza è nel caos: attrezzi sparsi, doppioni, rifiuti e sporco. Ognuno trova i 3 strumenti indicati, uno dopo l\'altro, il più in fretta possibile: è il tempo da battere.',
+      'The starting bench is chaos: scattered tools, duplicates, waste and dirt. Everyone finds the 3 requested tools, one after the other, as fast as they can: this is the time to beat.'),
     l: L('Questo è il punto di partenza. Dopo ogni S si rifà la stessa prova di prelievo: confrontate i tempi.',
       'This is the baseline. After each S the same retrieval test is repeated: compare the times.')
   };

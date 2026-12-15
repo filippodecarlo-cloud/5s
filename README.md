@@ -6,7 +6,7 @@ Serious game sulle 5S per il corso OMLP (capitolo 11), in italiano e inglese. Ag
 Tre giochi:
 1. **Gioco dei Numeri** — 6 round (il 6° è il «degrado» senza audit, con i mesi scelti da uno slider), modalità libera o a tempo.
 2. **Gioco di Azione Rapida** — trovare gli strumenti nei cassetti, 6 fasi, modalità libera o a tempo.
-3. **Officina 5S** — banco di lavoro: prova di prelievo sul banco in caos, poi le 5 fasi (Seiri con zona «Metti a lato», Seiton con shadow board, Seisō con anomalie, Seiketsu con scelta del formato etichetta, Shitsuke con audit e checklist); dopo ogni fase una prova di prelievo cronometrata.
+3. **Officina 5S** — banco di lavoro: prova di prelievo sul banco in caos, poi le 5 fasi (Seiri con zona «Metti a lato», Seiton con shadow board, Seisō con anomalie, Seiketsu con scelta del formato etichetta, Shitsuke con audit e checklist); dopo ogni fase una prova di prelievo cronometrata: 3 strumenti da prelevare uno dopo l'altro (dal 15/12/2026). Shadow board con sagome scure ben visibili; in Shitsuke restano sagome ed etichette standard, così le anomalie si riconoscono (sagoma vuota, attrezzo girato di 90°, attrezzo ed etichetta scoloriti). Bandierine 🇮🇹/🇬🇧 (in SVG) sui pulsanti della lingua.
 Suoni in tutti i giochi, con pulsante 🔊/🔇 (ricordato in `localStorage` `snd5s`).
 
 Due modi di usarlo, **con lo stesso `index.html`**:

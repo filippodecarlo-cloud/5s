@@ -13,6 +13,8 @@ h1{font-size:20px;color:var(--blue);margin:0}
 .hbtns{display:flex;gap:6px;align-items:center}
 .langbtn{border:1px solid var(--blue);background:#fff;color:var(--blue);padding:4px 10px;cursor:pointer;font-weight:bold;border-radius:4px;font-family:inherit}
 .langbtn.active{background:var(--blue);color:#fff}
+#bit,#ben{display:inline-flex;align-items:center;gap:6px}
+.flag{width:22px;height:15px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25);flex:none}
 main{max-width:1000px;margin:0 auto;padding:16px}
 .card{background:#fff;border:1px solid #d8dee8;border-radius:10px;padding:20px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .card h2{color:var(--blue);margin-top:0;font-size:22px}
@@ -70,7 +72,13 @@ table.deb th{background:#eef3fb;color:var(--blue)}
 #wb .obj{position:absolute;font-size:34px;line-height:1;cursor:pointer;transform:translate(-50%,-50%);transition:opacity .2s;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.3))}
 #wb .obj.gone{opacity:0;pointer-events:none}
 #wb .obj.anom{outline:3px solid var(--ok);outline-offset:2px;border-radius:6px}
-#wb .slot{position:absolute;font-size:34px;line-height:1;transform:translate(-50%,-50%);opacity:.22;filter:grayscale(1)}
+#wb .slot{position:absolute;font-size:34px;line-height:1;transform:translate(-50%,-50%);opacity:.6;filter:brightness(0) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+.tgrow{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:6px 0 8px}
+.tgrow .tg{display:flex;flex-direction:column;align-items:center;font-size:26px;line-height:1;opacity:.45;position:relative}
+.tgrow .tg small{font-size:11px;color:#5d6a7a;font-family:sans-serif;margin-top:3px}
+.tgrow .tg.cur{font-size:50px;opacity:1}
+.tgrow .tg.ok{opacity:.6}
+.tgrow .tg.ok::after{content:'✓';position:absolute;top:-4px;right:-8px;font-size:16px;color:#16a34a;font-weight:bold}
 #wb .slot.filled{opacity:0}
 #wb .slot.anom{opacity:.5;outline:3px solid var(--ok);outline-offset:2px;border-radius:6px}
 #wb .aside{position:absolute;left:3%;right:3%;bottom:3%;height:24%;border:2px dashed #1b4fa0;border-radius:10px;background:rgba(27,79,160,.08);pointer-events:none}
@@ -90,8 +98,8 @@ table.deb th{background:#eef3fb;color:var(--blue)}
   <div class="hbtns">
     <button class="langbtn" id="bmenu" onclick="go(showHome)">Menu</button>
     <button class="langbtn" id="bsnd" onclick="toggleSound()" title="">🔊</button>
-    <button class="langbtn" id="bit" onclick="setLang('it')">IT</button>
-    <button class="langbtn" id="ben" onclick="setLang('en')">EN</button>
+    <button class="langbtn" id="bit" onclick="setLang('it')" title="Italiano"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg>IT</button>
+    <button class="langbtn" id="ben" onclick="setLang('en')" title="English"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fgb"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#fgb)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>EN</button>
   </div>
 </header>
 <main id="app"></main>
@@ -142,15 +150,15 @@ it:{
   {t:"Fase 2 · Seiton — Sistemare",d:"Ora ogni strumento ha la sua sagoma sulla shadow board. Trascina ciascuno al suo posto.",l:"Seiton = un posto per ogni cosa, reso visibile. La sagoma dice a colpo d'occhio dove va ogni cosa e cosa manca: è visual management."},
   {t:"Fase 3 · Seisō — Splendere",d:"Il banco è sporco. Pulisci le macchie strofinando (tocca più volte). Attento: pulendo potrebbe emergere un'anomalia da segnalare.",l:"Seisō non è solo estetica: è pulizia-ispezione. Pulendo si scoprono difetti e perdite prima che diventino guasti."},
   {t:"Fase 4 · Seiketsu — Standardizzare",d:"Due passi per standardizzare. 1) Scegli il formato di etichetta migliore. 2) Applica lo standard a ogni strumento della shadow board: colore per tipo + nome. Così chiunque ritrova e rimette a posto senza pensarci.",l:"Seiketsu = rendere ripetibile da chiunque ciò che hai ottenuto. Lo standard migliore unisce icona, colore e testo: si legge subito, senza interpretazioni. Il codice colore per tipo è un controllo visivo: l'occhio trova prima la categoria, poi il pezzo."},
-  {t:"Fase 5 · Shitsuke — Sostenere",d:"Audit! Lo standard prevede tutti gli strumenti, dritti e a colori. Trova le 3 anomalie: un pezzo mancante, uno girato, uno scolorito.",l:"Shitsuke è la disciplina dell'audit che tiene vivo lo standard. È lo stesso meccanismo che negli altri due giochi evita il decadimento (numeri) e fa funzionare il metodo ovunque (attrezzi)."}
+  {t:"Fase 5 · Shitsuke — Sostenere",d:"Audit! Confronta il banco con lo standard: ogni attrezzo nella sua sagoma, dritto, con colore ed etichetta. Trova le 3 anomalie: una sagoma vuota (pezzo mancante), un attrezzo girato che non combacia con la sagoma, un attrezzo scolorito con l'etichetta sbiadita.",l:"Shitsuke è la disciplina dell'audit che tiene vivo lo standard. È lo stesso meccanismo che negli altri due giochi evita il decadimento (numeri) e fa funzionare il metodo ovunque (attrezzi)."}
  ],
  wbDeb:[["Seiri","Separare","Solo il necessario, nella giusta quantità"],["Seiton","Sistemare","Un posto visibile per ogni cosa (shadow board)"],["Seisō","Splendere","Pulizia-ispezione: i difetti emergono"],["Seiketsu","Standardizzare","Standard ripetibile: icona + colore + testo"],["Shitsuke","Sostenere","L'audit ricorrente mantiene lo standard"]],
  wbChartNote:"Tempo di prelievo dopo ogni fase. Crolla con Seiri (meno cose) e Seiton (un posto per ognuna); con Seiketsu e Shitsuke resta basso e stabile: le ultime due S non aumentano la velocità, la mantengono. È lo stesso messaggio degli altri due giochi, visto dall'altra parte.",
- wbBenchTitle:"Prova di prelievo",wbBenchHint:"Tocca lo strumento richiesto il più in fretta possibile.",wbStopwatch:"⏱ Cronometro avviato",
+ wbBenchTitle:"Prova di prelievo",wbBenchHint:"Tocca i 3 strumenti richiesti, uno dopo l'altro nell'ordine, il più in fretta possibile.",wbStopwatch:"⏱ Cronometro avviato",
  wbBaseTitle:"Prova di prelievo · banco di partenza",wbBaseLbl:"Partenza (caos)",
  wbSeisoFlag:"Anomalia emersa: toccala per segnalarla",wbSeisoFlagged:"Anomalia segnalata ✓",
  wbAnMissing:"Mancante",wbAnRotated:"Girato",wbAnFaded:"Scolorito",
- wbRetrieval:"Tempo per trovare lo strumento richiesto sul banco così com'è ora:",wbApply:"Applica lo standard a ogni strumento (tocca): colore per tipo + nome",
+ wbRetrieval:"Tempo per prelevare i 3 strumenti richiesti dal banco così com'è ora:",wbApply:"Applica lo standard a ogni strumento (tocca): colore per tipo + nome",
  wbLblText:"Solo testo",wbLblCode:"Solo codice",wbLblStd:"Icona + Colore + Testo",
  wbNeededTitle:"Strumenti necessari",wbLegendNote:"Tieni solo questi (un esemplare per tipo). Gli occasionali (🔪 🧲 🔩) vanno messi a lato; tutto il resto è rifiuto.",
  wbTools:{hammer:"Martello",wrench:"Chiave",driver:"Cacciavite",saw:"Sega",ruler:"Righello",scissors:"Forbici",flashlight:"Torcia",brush:"Pennello"}
@@ -199,15 +207,15 @@ en:{
   {t:"Phase 2 · Seiton — Set in order",d:"Now every tool has its outline on the shadow board. Drag each one to its place.",l:"Seiton = a place for everything, made visible. The outline tells at a glance where each thing goes and what's missing: that's visual management."},
   {t:"Phase 3 · Seisō — Shine",d:"The bench is dirty. Scrub the stains (tap repeatedly). Careful: cleaning may reveal an anomaly to flag.",l:"Seisō isn't just looks: it's cleaning-as-inspection. Cleaning uncovers defects and leaks before they become failures."},
   {t:"Phase 4 · Seiketsu — Standardize",d:"Two steps to standardize. 1) Choose the best label format. 2) Apply the standard to every tool on the shadow board: colour by type + name. Now anyone can find and return tools without thinking.",l:"Seiketsu = making what you achieved repeatable by anyone. The best standard combines icon, colour and text: read instantly, no interpretation needed. Colour-coding by type is a visual control: the eye finds the category first, then the piece."},
-  {t:"Phase 5 · Shitsuke — Sustain",d:"Audit! The standard has every tool present, upright and in colour. Find the 3 anomalies: one missing, one rotated, one faded.",l:"Shitsuke is the discipline of the audit that keeps the standard alive. It's the same mechanism that in the other two games prevents decay (numbers) and makes the method work anywhere (tools)."}
+  {t:"Phase 5 · Shitsuke — Sustain",d:"Audit! Compare the bench with the standard: every tool in its outline, upright, with colour and label. Find the 3 anomalies: an empty outline (missing tool), a rotated tool that does not match its outline, a faded tool with a washed-out label.",l:"Shitsuke is the discipline of the audit that keeps the standard alive. It's the same mechanism that in the other two games prevents decay (numbers) and makes the method work anywhere (tools)."}
  ],
  wbDeb:[["Seiri","Sort","Only the needed, in the right quantity"],["Seiton","Set in order","A visible place for everything (shadow board)"],["Seisō","Shine","Cleaning-as-inspection: defects surface"],["Seiketsu","Standardize","Repeatable standard: icon + colour + text"],["Shitsuke","Sustain","The recurring audit keeps the standard alive"]],
  wbChartNote:"Retrieval time after each phase. It drops with Seiri (less stuff) and Seiton (a place for each); with Seiketsu and Shitsuke it stays low and stable: the last two S's don't add speed, they keep it. Same message as the other two games, seen from the other side.",
- wbBenchTitle:"Retrieval test",wbBenchHint:"Tap the requested tool as fast as you can.",wbStopwatch:"⏱ Stopwatch running",
+ wbBenchTitle:"Retrieval test",wbBenchHint:"Tap the 3 requested tools, one after the other in order, as fast as you can.",wbStopwatch:"⏱ Stopwatch running",
  wbBaseTitle:"Retrieval test · starting bench",wbBaseLbl:"Start (chaos)",
  wbSeisoFlag:"Anomaly surfaced: tap it to flag it",wbSeisoFlagged:"Anomaly flagged ✓",
  wbAnMissing:"Missing",wbAnRotated:"Rotated",wbAnFaded:"Faded",
- wbRetrieval:"Time to find the requested tool on the bench as it is now:",wbApply:"Apply the standard to each tool (tap): colour by type + name",
+ wbRetrieval:"Time to pick the 3 requested tools from the bench as it is now:",wbApply:"Apply the standard to each tool (tap): colour by type + name",
  wbLblText:"Text only",wbLblCode:"Code only",wbLblStd:"Icon + Colour + Text",
  wbNeededTitle:"Needed tools",wbLegendNote:"Keep only these (one of each). The occasional ones (🔪 🧲 🔩) go to the side; everything else is waste.",
  wbTools:{hammer:"Hammer",wrench:"Wrench",driver:"Screwdriver",saw:"Saw",ruler:"Ruler",scissors:"Scissors",flashlight:"Flashlight",brush:"Brush"}
@@ -458,7 +466,7 @@ const WTRASH=['🍎','🍌','📱','🎧','☕','🔑'];
 const WOCC=['🔪','🧲','🔩'];
 const WHUE={hammer:0,wrench:205,driver:60,saw:25,ruler:140,scissors:300,flashlight:255,brush:330};
 const WB={i:0,results:[],timer:null,t0:0,mistakes:0,pending:0,stainsLeft:0,defectFound:false,found:0,layout:[],colored:false};
-function wbGrid(i){return {x:36+(i%4)*9.3,y:(Math.floor(i/4)===0?40:58)};}
+function wbGrid(i){return {x:36+(i%4)*9.3,y:(Math.floor(i/4)===0?33:65)};}
 function wbInitLayout(){const sp=wbScatter(8);WB.layout=WTOOLS.map((o,i)=>({k:o.k,e:o.e,x:sp[i].x,y:sp[i].y,rot:rnd(-25,25)}));WB.colored=false;}
 function startWorkbench(){WB.i=0;WB.results=[];wbInitLayout();go(wbBaseline);}
 function showWbIntro(i){WB.i=i;const p=t('wbPhase')[i];app.innerHTML=`<div class="card"><h2>${p.t}</h2><p>${p.d}</p><button class="btn" onclick="go(playWb)">${t('start')}</button></div>`;}
@@ -468,31 +476,48 @@ function playWb(){const i=WB.i,p=t('wbPhase')[i];WB.mistakes=0;
  app.innerHTML=`<div class="card" style="padding:14px 20px"><strong style="color:var(--blue)">${p.t}</strong><div class="topbar"><span class="target" id="wbgoal">${t('wbGoal')[i]}</span></div>${area}</div>`;
  const surf=$('#surf');if(i===0)wbSeiri(surf);else if(i===1)wbSeiton(surf);else if(i===2)wbSeiso(surf);else if(i===3)wbSeiketsu(surf);else wbShitsuke(surf);}
 function wbAfterPhase(){go(showWbBench);}
-function wbBenchShell(targetEmoji,title){
+function wbBenchShell(title){
+ WB.tg=shuffle(WB.layout.slice()).slice(0,3);WB.ti=0;
  app.innerHTML=`<div class="card" style="padding:14px 20px"><strong style="color:var(--blue)">${title}</strong>
  <div class="playwrap" style="margin-top:10px"><div class="field" id="wb"><div class="surface" id="bsurf"></div></div>
-  <aside class="check"><h3>${t('find')}</h3><div style="font-size:52px;text-align:center;line-height:1;margin:4px 0">${targetEmoji}</div><div style="font-size:12px;color:#5d6a7a;text-align:center">${t('wbStopwatch')}</div><div class="bigscore" style="text-align:center;margin:2px 0"><span id="wbbt">0.0</span> <span style="font-size:18px;color:#5d6a7a">${t('secs')}</span></div><p class="muted" style="margin-top:4px">${t('wbBenchHint')}</p></aside></div></div>`;
+  <aside class="check"><h3>${t('find')}</h3><div id="wbtg" class="tgrow"></div><div style="font-size:12px;color:#5d6a7a;text-align:center">${t('wbStopwatch')}</div><div class="bigscore" style="text-align:center;margin:2px 0"><span id="wbbt">0.0</span> <span style="font-size:18px;color:#5d6a7a">${t('secs')}</span></div><p class="muted" style="margin-top:4px">${t('wbBenchHint')}</p></aside></div></div>`;
+ wbTgUpd();
  return $('#bsurf');
+}
+// i 3 strumenti da prelevare, in ordine: quello di turno grande, quelli già presi spuntati
+function wbTgUpd(){const el=$('#wbtg');if(!el)return;el.innerHTML=WB.tg.map((o,i)=>`<span class="tg${i<WB.ti?' ok':i===WB.ti?' cur':''}"><span>${o.e}</span><small>${i+1}</small></span>`).join('');}
+// tocco su un oggetto del banco: true quando sono stati presi tutti e 3
+function wbTry(k,s,base){
+ base=base||'';
+ if(k&&WB.tg[WB.ti]&&k===WB.tg[WB.ti].k){WB.ti++;wbTgUpd();if(WB.ti>=WB.tg.length)return true;wbSound('click');s.style.filter=base+' drop-shadow(0 0 8px #16a34a)';setTimeout(()=>s.style.filter=base,350);return false;}
+ wbSound('error');WB.mistakes++;s.style.filter=base+' drop-shadow(0 0 8px red)';setTimeout(()=>s.style.filter=base,300);return false;
 }
 function wbStartTimer(){WB.t0=Date.now();WB.timer=setInterval(()=>{const e=$('#wbbt');if(e)e.textContent=((Date.now()-WB.t0)/1000).toFixed(1);},100);}
 function wbHit(next){clearInterval(WB.timer);WB.timer=null;wbSound('success');WB.results.push({bench:(Date.now()-WB.t0)/1000,mistakes:WB.mistakes});next();}
 function wbBaseline(){
- WB.mistakes=0;const target=WB.layout[Math.floor(Math.random()*8)];
- const surf=wbBenchShell(target.e,t('wbBaseTitle'));
- const place=(emoji,x,y,rot,hit)=>{const s=wbObj(surf,emoji,x,y,{rot,size:30});if(hit)s.style.zIndex='5';s.onclick=()=>{if(hit)wbHit(()=>{if(window.TEAM&&TEAM.done('bench',0,WB.results[WB.results.length-1]))return;go(showWbIntro,0);});else{wbSound('error');WB.mistakes++;s.style.filter='drop-shadow(0 0 8px red)';setTimeout(()=>s.style.filter='',300);}};};
- WB.layout.forEach(o=>place(o.e,o.x,o.y,o.rot,o.k===target.k));
- const mess=[];for(let n=0;n<6;n++){const o=WTOOLS[Math.floor(Math.random()*WTOOLS.length)];mess.push({e:o.e,hit:o.k===target.k});}
- WTRASH.forEach(e=>mess.push({e,hit:false}));WOCC.forEach(e=>mess.push({e,hit:false}));
- const sp=wbScatter(mess.length);mess.forEach((m,i)=>place(m.e,sp[i].x,sp[i].y,rnd(-25,25),m.hit));
+ WB.mistakes=0;const surf=wbBenchShell(t('wbBaseTitle'));
+ const end=()=>wbHit(()=>{if(window.TEAM&&TEAM.done('bench',0,WB.results[WB.results.length-1]))return;go(showWbIntro,0);});
+ const place=(emoji,x,y,rot,k)=>{const s=wbObj(surf,emoji,x,y,{rot,size:30});if(k)s.style.zIndex='5';s.onclick=()=>{if(wbTry(k,s))end();};};
+ WB.layout.forEach(o=>place(o.e,o.x,o.y,o.rot,o.k));
+ const mess=[];for(let n=0;n<6;n++){const o=WTOOLS[Math.floor(Math.random()*WTOOLS.length)];mess.push({e:o.e,k:o.k});}
+ WTRASH.forEach(e=>mess.push({e,k:null}));WOCC.forEach(e=>mess.push({e,k:null}));
+ const sp=wbScatter(mess.length);mess.forEach((m,i)=>place(m.e,sp[i].x,sp[i].y,rnd(-25,25),m.k));
  [{x:26,y:30},{x:72,y:28},{x:33,y:70},{x:68,y:68}].forEach(p=>{const st=document.createElement('div');st.className='stain';st.style.cssText+=`left:${p.x}%;top:${p.y}%;width:72px;height:72px;pointer-events:none`;surf.appendChild(st);});
  wbStartTimer();
 }
+// sagoma della shadow board (profilo scuro con bordo chiaro)
+function wbSlot(surf,o,x,y){const sl=document.createElement('span');sl.className='slot';sl.textContent=o.e;sl.style.left=x+'%';sl.style.top=y+'%';sl.style.transform='translate(-50%,-50%)';surf.appendChild(sl);return sl;}
+// etichetta standard (Seiketsu): nome dell'attrezzo nel colore del suo tipo
+function wbStdTag(surf,o,x,y,faded){const l=document.createElement('span');l.className='stdtag';l.style.left=x+'%';l.style.top=(y+13)+'%';l.textContent=t('wbTools')[o.k]||o.k;
+ if(faded){l.style.background='#d9d6d0';l.style.color='#b5b1aa';}else{l.style.background=`hsl(${WHUE[o.k]},55%,45%)`;l.style.color='#fff';}surf.appendChild(l);return l;}
 function showWbBench(){
- const target=WB.layout[Math.floor(Math.random()*8)];
- const surf=wbBenchShell(target.e,t('wbBenchTitle'));
- WB.layout.forEach(o=>{const s=wbObj(surf,o.e,o.x,o.y,{rot:o.rot,size:30,hue:WB.colored?WHUE[o.k]:null});s.onclick=()=>{
-   if(o.k===target.k)wbHit(()=>{if(window.TEAM&&TEAM.done('bench',WB.i+1,WB.results[WB.results.length-1]))return;go(showWbResult);});
-   else{wbSound('error');WB.mistakes++;const base=WB.colored?`hue-rotate(${WHUE[o.k]}deg) saturate(1.4) `:'';s.style.filter=base+'drop-shadow(0 0 8px red)';setTimeout(()=>s.style.filter=base.trim(),300);}};});
+ const surf=wbBenchShell(t('wbBenchTitle')),board=WB.i>=1;
+ const end=()=>wbHit(()=>{if(window.TEAM&&TEAM.done('bench',WB.i+1,WB.results[WB.results.length-1]))return;go(showWbResult);});
+ WB.layout.forEach(o=>{
+  if(board)wbSlot(surf,o,o.x,o.y);
+  if(board&&WB.colored)wbStdTag(surf,o,o.x,o.y,false);
+  const base=WB.colored?`hue-rotate(${WHUE[o.k]}deg) saturate(1.4)`:'';
+  const s=wbObj(surf,o.e,o.x,o.y,{rot:o.rot,size:30,hue:WB.colored?WHUE[o.k]:null});s.onclick=()=>{if(wbTry(o.k,s,base))end();};});
  wbStartTimer();
 }
 function showWbResult(){const i=WB.i,p=t('wbPhase')[i],r=WB.results[WB.results.length-1],last=i===4;app.innerHTML=`<div class="card"><h2>${p.t}</h2><p class="muted">${t('wbRetrieval')}</p><div class="bigscore">${r.bench.toFixed(1)} <span style="font-size:18px;color:#5d6a7a">${t('secs')}</span></div><div class="lesson">${p.l}</div><p style="margin-top:16px"><button class="btn" onclick="${last?'go(showWbFinal)':'go(showWbIntro,'+(i+1)+')'}">${t('cont')}</button></p></div>`;}
@@ -574,16 +599,20 @@ function wbSeiketsuApply(surf){
    left--;if(left<=0){WB.colored=true;wbSound('success');setTimeout(wbAfterPhase,600);}};});
 }
 function wbShitsuke(surf){
- const an=shuffle([0,1,2,3,4,5,6,7]).slice(0,3),missing=an[0],rotated=an[1],gray=an[2];WB.found=0;
+ // girato: solo attrezzi con un verso evidente (il righello e le forbici girati sembrano uguali)
+ const turnable=[0,1,2,3,6,7].filter(i=>WTOOLS[i]);
+ const rotated=turnable[Math.floor(Math.random()*turnable.length)];
+ const rest=shuffle([0,1,2,3,4,5,6,7].filter(i=>i!==rotated)),missing=rest[0],gray=rest[1];WB.found=0;
  const found={missing:false,rotated:false,faded:false};
  const upd=()=>{const g=$('#wbgoal');if(!g)return;const chip=(on,txt)=>`<span style="padding:2px 8px;border-radius:9px;margin-right:5px;font-size:13px;white-space:nowrap;${on?'background:#16a34a;color:#fff':'background:#e5e7eb;color:#6b7280'}">${on?'✅':'⬜'} ${txt}</span>`;g.innerHTML=`${t('find')} ${chip(found.missing,t('wbAnMissing'))}${chip(found.rotated,t('wbAnRotated'))}${chip(found.faded,t('wbAnFaded'))}`;};
- const tag=(x,y,txt)=>{const l=document.createElement('span');l.className='stdtag';l.style.left=x+'%';l.style.top=(y+12)+'%';l.style.background='#16a34a';l.style.color='#fff';l.textContent=txt;surf.appendChild(l);};
+ const mark=(x,y,txt)=>{const l=document.createElement('span');l.className='stdtag';l.style.left=x+'%';l.style.top=(y-13)+'%';l.style.background='#16a34a';l.style.color='#fff';l.style.fontSize='12px';l.textContent='✓ '+txt;surf.appendChild(l);};
  WB.layout.forEach((o,i)=>{
-  const sl=document.createElement('span');sl.className='slot';sl.textContent=o.e;sl.style.left=o.x+'%';sl.style.top=o.y+'%';sl.style.transform='translate(-50%,-50%)';surf.appendChild(sl);
-  if(i===missing){sl.style.cursor='pointer';sl.onclick=()=>{if(sl.dataset.f)return;sl.dataset.f=1;sl.classList.add('anom');found.missing=true;tag(o.x,o.y,t('wbAnMissing'));wbSound('success');upd();wbAud();};return;}
-  const s=wbObj(surf,o.e,o.x,o.y,{rot:i===rotated?135:0,gray:i===gray,hue:(i!==gray&&WB.colored)?WHUE[o.k]:null});
-  if(i===gray)s.style.filter='grayscale(1) opacity(.4)';
-  if(i===rotated||i===gray){s.style.cursor='pointer';s.onclick=()=>{if(s.dataset.f)return;s.dataset.f=1;s.classList.add('anom');if(i===rotated){found.rotated=true;tag(o.x,o.y,t('wbAnRotated'));}else{found.faded=true;tag(o.x,o.y,t('wbAnFaded'));}wbSound('success');upd();wbAud();};}
+  const sl=wbSlot(surf,o,o.x,o.y);
+  if(WB.colored)wbStdTag(surf,o,o.x,o.y,i===gray);
+  if(i===missing){sl.style.cursor='pointer';sl.onclick=()=>{if(sl.dataset.f)return;sl.dataset.f=1;sl.classList.add('anom');found.missing=true;mark(o.x,o.y,t('wbAnMissing'));wbSound('success');upd();wbAud();};return;}
+  const s=wbObj(surf,o.e,o.x,o.y,{rot:i===rotated?90:0,gray:i===gray,hue:(i!==gray&&WB.colored)?WHUE[o.k]:null});
+  if(i===gray)s.style.filter='grayscale(1) opacity(.45)';
+  if(i===rotated||i===gray){s.style.cursor='pointer';s.onclick=()=>{if(s.dataset.f)return;s.dataset.f=1;s.classList.add('anom');if(i===rotated){found.rotated=true;mark(o.x,o.y,t('wbAnRotated'));}else{found.faded=true;mark(o.x,o.y,t('wbAnFaded'));}wbSound('success');upd();wbAud();};}
   else{s.onclick=()=>{wbSound('error');WB.mistakes++;const f=s.style.filter;s.style.filter='drop-shadow(0 0 8px red)';setTimeout(()=>s.style.filter=f,400);};}
  });
  upd();
